@@ -10,11 +10,6 @@ export default defineConfig({
   adapter: netlify(),
   integrations: [solidJs(), icon()],
 
-  // Astro 7 changed the default to 'jsx', which also strips whitespace *between*
-  // inline elements the way JSX does — that silently glues words together in
-  // prose. Keep the pre-7 behaviour.
-  compressHTML: true,
-
   env: {
     schema: {
       SANITY_PROJECT_ID: envField.string({ context: 'server', access: 'public' }),

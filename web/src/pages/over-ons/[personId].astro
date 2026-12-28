@@ -56,11 +56,9 @@ const { persons, person, plainBio, openGraphImage } = await cache(
     <meta name="profile:last_name" content={person.lastName} />
     <meta name="profile:gender" content="male" />
 
-    {
-      Object.values(persons).map(
-        (p) => p.imageUrl && <link rel="preload" as="image" href={p.imageUrl} />,
-      )
-    }
+    {Object.values(persons).map(
+      (p) => p.imageUrl && <link rel="preload" as="image" href={p.imageUrl} />,
+    )}
   </Fragment>
 
   <OverOnsSection persons={persons} selectedPersonId={selectedPersonId} />

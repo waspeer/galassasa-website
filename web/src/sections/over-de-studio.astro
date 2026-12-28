@@ -20,28 +20,24 @@ const extractInstagramUsername = (url: string) => (url.match(/([^/]+)\/?$/) ?? [
 
   <div class={s.shortDescription}>{studioInfo.shortDescription}</div>
 
-  {
-    studioInfo.description.map(({ image, text, title }) => (
-      <div class={s.textBlock}>
-        <Image
-          src={imageUrlFor(image).minHeight(700).minWidth(260).url()}
-          alt={title}
-          width={130}
-          class={classNames(s.image, s.portrait)}
-        />
-        <Image
-          src={imageUrlFor(image).height(150).width(900).url()}
-          alt={title}
-          height={75}
-          class={classNames(s.image, s.landscape)}
-        />
-
-        <h2>{title}</h2>
-
-        <div class={s.text} set:html={toHTML(text)} />
-      </div>
-    ))
-  }
+  {studioInfo.description.map(({ image, text, title }) => (
+    <div class={s.textBlock}>
+      <Image
+        src={imageUrlFor(image).minHeight(700).minWidth(260).url()}
+        alt={title}
+        width={130}
+        class={classNames(s.image, s.portrait)}
+      />{' '}
+      <Image
+        src={imageUrlFor(image).height(150).width(900).url()}
+        alt={title}
+        height={75}
+        class={classNames(s.image, s.landscape)}
+      />
+      <h2>{title}</h2>
+      <div class={s.text} set:html={toHTML(text)} />
+    </div>
+  ))}
 
   <dl class={s.contact}>
     <dt>Mail</dt>

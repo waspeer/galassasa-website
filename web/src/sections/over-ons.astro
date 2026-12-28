@@ -25,78 +25,68 @@ function createPersonUrl(path: string) {
 
   <nav>
     <ul>
-      {
-        Object.values(persons).map(({ id, firstName }) => {
-          const url = createPersonUrl(id);
+      {Object.values(persons).map(({ id, firstName }) => {
+        const url = createPersonUrl(id);
 
-          return (
-            <li class={classNames(selectedPersonId === id && s.active)}>
-              <a href={url}>{firstName}</a>
-            </li>
-          );
-        })
-      }
+        return (
+          <li class={classNames(selectedPersonId === id && s.active)}>
+            <a href={url}>{firstName}</a>
+          </li>
+        );
+      })}
     </ul>
   </nav>
 
   <div class={s.content}>
-    {
-      !selectedPerson &&
-        'Studio Galassasa is een samenwerking tussen deze vier muzikanten. Klik op een naam om meer te weten te komen.'
-    }
+    {!selectedPerson &&
+      'Studio Galassasa is een samenwerking tussen deze vier muzikanten. Klik op een naam om meer te weten te komen.'}{' '}
+    {selectedPerson && (
+      <div class={s.details}>
+        {selectedPerson.imageUrl && (
+          <Image
+            alt={`${selectedPerson.firstName} ${selectedPerson.lastName}`}
+            class={s.large}
+            src={selectedPerson.imageUrl}
+            width={700}
+            height={250}
+          />
+        )}
 
-    {
-      selectedPerson && (
-        <div class={s.details}>
-          {selectedPerson.imageUrl && (
-            <Image
-              alt={`${selectedPerson.firstName} ${selectedPerson.lastName}`}
-              class={s.large}
-              src={selectedPerson.imageUrl}
-              width={700}
-              height={250}
-            />
+        {selectedPerson.socialLinks && (
+          <ul class={s.socialLinks}>
+            {selectedPerson.socialLinks.map(({ url, type }) => (
+              <li>
+                <a aria-label={type} href={url}>
+                  {type === 'facebook' && <Icon name="fa-brands:facebook" />}{' '}
+                  {type === 'instagram' && <Icon name="fa-brands:instagram" />}{' '}
+                  {type === 'other' && <Icon name="fa-solid:globe-europe" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div class={s.detailsContent}>
+          <Fragment set:html={toHTML(selectedPerson.bio)} />{' '}
+          {selectedPerson.projectLinks && (
+            <>
+              <h2>Projecten</h2>
+              {selectedPerson.projectLinks.flatMap(({ name, url }, index, list) => [
+                list.length !== 1 && index === list.length - 1 && ` en `,
+                <a href={url}>{name}</a>,
+                index < list.length - 2 && ', ',
+              ])}
+            </>
           )}
-
-          {selectedPerson.socialLinks && (
-            <ul class={s.socialLinks}>
-              {selectedPerson.socialLinks.map(({ url, type }) => (
-                <li>
-                  <a aria-label={type} href={url}>
-                    {type === 'facebook' && <Icon name="fa-brands:facebook" />}
-                    {type === 'instagram' && <Icon name="fa-brands:instagram" />}
-                    {type === 'other' && <Icon name="fa-solid:globe-europe" />}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {selectedPerson.portfolioLink && (
+            <a class={s.portfolioLink} href={selectedPerson.portfolioLink}>
+              Beluister{' '}
+              {selectedPerson.firstName + `${selectedPerson.firstName.at(-1) === 's' ? "'" : "'s"}`}{' '}
+              portfolio <Icon name="fa-solid:external-link-alt" />
+            </a>
           )}
-
-          <div class={s.detailsContent}>
-            <Fragment set:html={toHTML(selectedPerson.bio)} />
-
-            {selectedPerson.projectLinks && (
-              <>
-                <h2>Projecten</h2>
-                {selectedPerson.projectLinks.flatMap(({ name, url }, index, list) => [
-                  list.length !== 1 && index === list.length - 1 && ` en `,
-                  <a href={url}>{name}</a>,
-                  index < list.length - 2 && ', ',
-                ])}
-              </>
-            )}
-
-            {selectedPerson.portfolioLink && (
-              <a class={s.portfolioLink} href={selectedPerson.portfolioLink}>
-                Beluister{' '}
-                {selectedPerson.firstName +
-                  `${selectedPerson.firstName.at(-1) === 's' ? "'" : "'s"}`}{' '}
-                portfolio <Icon name="fa-solid:external-link-alt" />
-              </a>
-            )}
-          </div>
         </div>
-      )
-    }
+      </div>
+    )}
   </div>
 </main>
